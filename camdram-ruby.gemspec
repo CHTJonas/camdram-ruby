@@ -25,4 +25,11 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'rake', '~> 13.0'
   s.add_development_dependency 'minitest', '~> 5.11'
   s.add_development_dependency 'minitest-retry', '~> 0.2.1'
+
+  s.metadata = {
+    'homepage_uri'      => 'https://github.com/CHTJonas/camdram-ruby',
+    'bug_tracker_uri'   => 'https://github.com/CHTJonas/camdram-ruby/issues',
+    'changelog_uri'     => 'https://github.com/CHTJonas/camdram-ruby/blob/main/CHANGELOG.md',
+    'source_code_uri'   => 'https://github.com/CHTJonas/camdram-ruby'
+  }
 end
