@@ -2,8 +2,8 @@ require 'minitest/autorun'
 require 'minitest/retry'
 require 'camdram/client'
 
-raise 'API client app id not set' if !ENV['APP_ID']
-raise 'API client app secret not set' if !ENV['APP_SECRET']
+raise 'API client app ID is not set' if !ENV['APP_ID']
+raise 'API client app secret is not set' if !ENV['APP_SECRET']
 
 # Retry failed tests (eg. due to timeouts)
 Minitest::Retry.use!(
