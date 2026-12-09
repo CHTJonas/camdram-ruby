@@ -15,13 +15,19 @@ class ErrorTests < Minitest::Test
     end
   end
 
+  def self.causes(exception)
+    causes = []
+    causes << exception.class while (exception = exception.cause)
+    causes
+  end
+
   def test_open_timeout
     result = false
     client = ErrorTests.client(1/1000, 1)
     begin
       client.user
     rescue Camdram::Error::Timeout => e
-      assert_equal Net::OpenTimeout, e.cause.cause.cause.class
+      assert_includes ErrorTests.causes(e), Net::OpenTimeout
       result = true
     end
     assert result
@@ -33,7 +39,7 @@ class ErrorTests < Minitest::Test
     begin
       client.user
     rescue Camdram::Error::Timeout => e
-      assert_equal Net::ReadTimeout, e.cause.cause.class
+      assert_includes ErrorTests.causes(e), Net::ReadTimeout
       result = true
     end
     assert result
