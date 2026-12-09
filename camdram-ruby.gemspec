@@ -18,6 +18,7 @@ Gem::Specification.new do |s|
   s.require_paths = ['lib']
 
   s.add_dependency 'oauth2', '~> 2.0'
+  s.add_dependency 'faraday', '>= 1.0', '< 3'
   s.add_dependency 'mime-types', '~> 3.2'
   s.add_dependency 'sync', '~> 0.5.0'
   s.add_dependency 'ruby_multiton', '~> 0.1.2'
