@@ -9,7 +9,7 @@ Gem::Specification.new do |s|
   s.summary       = 'A lovely API wrapper for Camdram written in Ruby'
   s.description   = 'This gem acts as a convenient wrapper around the public API provided by a Camdram installation. See GitHub for a brief overview of available functionality and RubyDocs for more complete documentation.'
   s.authors       = ['Charlie Jonas']
-  s.email         = ['devel@charliejonas.co.uk']
+  s.email         = ['charlie@charliejonas.co.uk']
   s.homepage      = 'https://github.com/CHTJonas/camdram-ruby'
 
   s.files         = `git ls-files`.split($/)
