@@ -64,6 +64,9 @@ Camdram API has removed. It contains breaking changes.
 - **Breaking:** The deprecated date/time fields on events, performances and
   auditions (see Changed).
 - **Breaking:** Deprecated class accessors.
+- **Breaking:** `Society#news`, `Venue#news` and the `Camdram::News` class.
+  Camdram removed its news feature in November 2023, so these endpoints now
+  return 404.
 
 ### Fixed
 

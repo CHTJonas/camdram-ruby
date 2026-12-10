@@ -107,9 +107,7 @@ client.get_person(13865)
 client.get_person("charlie-jonas")
 
 client.get_society("cambridge-footlights").shows
-client.get_society("cambridge-footlights").news
 client.get_venue("cambridge-arts-theatre").shows
-client.get_venue("cambridge-arts-theatre").news
 ```
 
 It's always a good idea to handle exceptions gracefully within your application. To that end, the Camdram gem raises the following:

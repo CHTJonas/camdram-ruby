@@ -3,7 +3,6 @@
 require 'camdram/base'
 require 'camdram/api'
 require 'camdram/refreshable'
-require 'camdram/news'
 require 'camdram/show'
 require 'camdram/diary'
 
@@ -38,15 +37,6 @@ module Camdram
         latitude: latitude,
         longitude: longitude,
       }
-    end
-
-    # Gets an array of the venue's news items
-    #
-    # @return [Array] An array of News objects.
-    def news
-      url = "#{self.class.url}/#{slug}/news.json"
-      response = get(url)
-      split_object(response, News)
     end
 
     # Gets an array of the venue's upcoming shows

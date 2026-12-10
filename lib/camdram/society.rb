@@ -4,7 +4,6 @@ require 'camdram/base'
 require 'camdram/api'
 require 'camdram/refreshable'
 require 'camdram/image'
-require 'camdram/news'
 require 'camdram/show'
 require 'camdram/diary'
 
@@ -35,15 +34,6 @@ module Camdram
         short_name: short_name,
         slug: slug,
       }
-    end
-
-    # Gets an array of the society's news items
-    #
-    # @return [Array] An array of News objects.
-    def news
-      url = "#{self.class.url}/#{slug}/news.json"
-      response = get(url)
-      split_object(response, News)
     end
 
     # Gets an array of the society's upcoming shows
