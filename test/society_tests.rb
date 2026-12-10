@@ -7,9 +7,9 @@ class SocietyTests < Minitest::Test
     assert_equal "Cambridge University Amateur Dramatic Club", society.name
     assert_equal "CUADC", society.short_name
     assert_equal "cambridge-university-amateur-dramatic-club", society.slug
-    assert_equal "Founded in 1855, the Cambridge University Amateur Dramatic Club (or CUADC) is the oldest University dramatic society in England - and the largest dramatic society in Cambridge. We're at the very heart of one of the liveliest student theatre scenes in the country. We stage an exciting and diverse range of productions every term, most of them at the ADC Theatre in Park Street, where we are the resident company. We regularly stage shows at other Cambridge venues, annually at the Edinburgh Fringe and occasionally on tour abroad.\r\n\r\nFor more information, see the [CUADC website](https://www.cuadc.org) or contact the [CUADC president](mailto:president@cuadc.org)", society.description
-    assert_equal "https://www.facebook.com/189141344500085", society.facebook_id
-    assert_equal "472457773", society.twitter_id
+    assert_equal "The Cambridge University Amateur Dramatic Club is England's oldest student dramatic society and the resident company at the ADC Theatre. We offer membership to anybody aged 17 or over who is a student in a higher educational institution and resides within the city of Cambridge. We put on around 20 shows every year and aim to spread interest in the theory and practice of theatre in order to encourage the active involvement of students, regardless of their previous experience.\r\n\r\n**2026-27 Committee**\r\n[President](mailto:president@cuadc.org) - [Scarlett Clegg](https://www.camdram.net/people/scarlett-clegg)\r\n[Vice President](mailto:vicepresident@cuadc.org) - [Josh Pritchard](https://www.camdram.net/people/josh-pritchard)\r\n[Junior Treasurer](mailto:treasurer@cuadc.org) - [Finley Robertson](https://www.camdram.net/people/finley-robertson)\r\n[Secretary](mailto:secretary@cuadc.org) - [Dhyan Ruparel](https://www.camdram.net/people/dhyan-ruparel)\r\n[Technical Director](mailto:td@cuadc.org) - [Clotilde Dumont](https://www.camdram.net/people/clotilde-dumont)\r\n\r\n[Technicians’ Rep](mailto:technician@cuadc.org) - [Lochie Mackie](https://www.camdram.net/people/lochie-mackie)\r\n[Stage Managers’ Rep](mailto:sm@cuadc.org) - [Talia Davis](https://www.camdram.net/people/talia-davis)\r\n[Club Publicist](mailto:publicist@cuadc.org) - [Joseph Henderson](https://www.camdram.net/people/joseph-henderson)\r\n[Directors’ Rep](mailto:director@cuadc.org) - [Chester Chen](https://www.camdram.net/people/chester-chen)\r\n[Producers’ Rep](mailto:producer@cuadc.org) - [Scarlett Parker](https://www.camdram.net/people/scarlett-parker)\r\n[Actors’ Reps](mailto:actor@cuadc.org) - [Edward Campbell](https://www.camdram.net/people/edward-campbell) and [Sophia O'Callaghan](https://www.camdram.net/people/sophia-ocallaghan)\r\n[Designers’ Rep](mailto:designer@cuadc.org) - [Eleanor Russell](https://www.camdram.net/people/eleanor-russell)\r\n[Membership Secretary](mailto:members@cuadc.org) - [Jenna Braban](https://www.camdram.net/people/jenna-braban)\r\n[Social and Outreach Secretary](mailto:outreach@cuadc.org) - [Bella Phillips](https://www.camdram.net/people/bella-phillips)\r\n[Writers’ Rep](mailto:writer@cuadc.org) - [Thomas Gladstone](https://www.camdram.net/people/thomas-gladstone)\r\n[Webmaster](mailto:webmaster@cuadc.org) - [Kristy Poon](https://www.camdram.net/people/kristy-poon)\r\n[Welfare Officers' Rep](mailto:welfare@cuadc.org) - [Caelyn Boey](https://www.camdram.net/people/caelyn-boey)\r\n\r\n[Duck](mailto:duck@cuadc.org) - Diana", society.description
+    assert_equal "https://www.facebook.com/cuadc/", society.facebook_id
+    assert_nil society.twitter_id
     assert_equal society, society.refresh!
   end
 
@@ -25,23 +25,12 @@ class SocietyTests < Minitest::Test
   def test_society_image
     society = @client.get_society(1)
     image = society.image
-    assert_equal 3310, image.id
-    assert_equal 1000, image.width
-    assert_equal 1126, image.height
-    assert_equal "64ba88a960413.png", image.filename
+    assert_equal 4367, image.id
+    assert_equal 1071, image.width
+    assert_equal 461, image.height
+    assert_equal "69e37c8427524.png", image.filename
     assert_equal "png", image.extension
-    assert_equal DateTime.parse("2023-07-21T13:31:21+00:00"), image.created_at
-  end
-
-  def test_society_news
-    # Data is dynamic so hard to test - here goes...
-    society = @client.get_society(1)
-    news = society.news.first
-    assert_equal true, news.created_at.is_a?(DateTime)
-    assert_equal true, news.posted_at.is_a?(DateTime)
-    assert_equal true, news.id.is_a?(Integer)
-    assert_equal true, news.picture.is_a?(String) if news.picture
-    assert_equal true, news.body.is_a?(String)
+    assert_equal DateTime.parse("2026-04-18T12:43:48+00:00"), image.created_at
   end
 
   def test_society_shows

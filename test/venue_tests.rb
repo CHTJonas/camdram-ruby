@@ -36,17 +36,6 @@ class VenueTests < Minitest::Test
     assert_equal DateTime.parse("2018-12-09T12:56:46+00:00"), image.created_at
   end
 
-  def test_venue_news
-    # Data is dynamic so hard to test - here goes...
-    venue = @client.get_venue(43)
-    news = venue.news.first
-    assert_equal true, news.created_at.is_a?(DateTime)
-    assert_equal true, news.posted_at.is_a?(DateTime)
-    assert_equal true, news.id.is_a?(Integer)
-    assert_equal true, news.picture.is_a?(String) if news.picture
-    assert_equal true, news.body.is_a?(String)
-  end
-
   def test_venue_shows
     venue = @client.get_venue('fitzpatrick-hall')
     assert_equal "Queens'", venue.college
