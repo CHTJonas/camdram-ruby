@@ -58,13 +58,6 @@ module Camdram
       http.auth_code(token_hash, app_id, app_secret, &block)
     end
 
-    # Setup the API backend in read-only mode
-    # @note It is highly recommended that applications authenticate when making Camdram API calls.
-    # @param block [Proc] The Faraday connection builder.
-    def read_only(&block)
-      http.auth_code({access_token: nil}, nil, nil, &block)
-    end
-
     # Returns the current Camdram OAuth2 access token
     #
     # @return [Hash] A hash representing the current access token.

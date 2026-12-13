@@ -109,8 +109,6 @@ module Camdram
     #
     # @return [Boolean]
     def access_token_expiring_soon?
-      # If setup in read-only mode then just return immediately
-      return false if (@access_token.token == "")
       # By default, Camdram access tokens are valid for one hour.
       # We factor in a thirty second safety margin.
       Time.now.to_i + 30 >= @access_token.expires_at if @access_token

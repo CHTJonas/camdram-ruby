@@ -45,7 +45,6 @@ Camdram API has removed. It contains breaking changes.
   `start_time` and `end_time`.
 - Errors from the HTTP/OAuth layer come from the `oauth2` gem instead of the
   old custom error handler.
-- Read-only clients are handled better.
 - JSON is parsed using the parser that ships with `oauth2`.
 - Version information is now provided by `Camdram::Version`.
 - String literals are frozen.
@@ -67,10 +66,9 @@ Camdram API has removed. It contains breaking changes.
 - **Breaking:** `Society#news`, `Venue#news` and the `Camdram::News` class.
   Camdram removed its news feature in November 2023, so these endpoints now
   return 404.
-
-### Fixed
-
-- Instantiating a read-only client no longer fails.
+- **Breaking:** Read-only mode (`Client#read_only`). All clients now need API
+  credentials, using either the client credentials or authorisation code
+  strategy.
 
 ## [1.2.1] - 2018-12-07
 

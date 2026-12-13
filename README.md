@@ -87,19 +87,6 @@ client = Camdram::Client.new do |config|
 end
 ```
 
-### Read only
-
-It's also possible to perform read-only requests to the Camdram API without API credentials, however this is *strongly* discouraged.
-
-```ruby
-require 'camdram/client'
-client = Camdram::Client.new do |config|
-  config.read_only
-  config.user_agent = "MyApp v1.0.0"
-  config.base_url = "https://www.camdram.net"
-end
-```
-
 ### Managing access tokens
 
 The client exposes a few methods for working with the underlying OAuth2 access token.
