@@ -135,8 +135,8 @@ module Camdram
       begin
         yield
       rescue OAuth2::Error => e
-        raise Camdram::Error::GenericException.new, e unless e.code.is_a? Hash
-        http_status = e.code['code']
+        http_status = e.response.status if e.response.respond_to?(:status)
+        http_status ||= e.code['code'] if e.code.is_a? Hash
         raise Camdram::Error::GenericException.new, e unless http_status.is_a? Integer
         if http_status.between?(400, 499)
           raise Camdram::Error::ClientError.new, e
