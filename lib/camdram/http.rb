@@ -101,7 +101,9 @@ module Camdram
         self.refresh!
       end
       handle_exceptions do
-        @access_token.get(url_slug, parse: :json)
+        response = @access_token.get(url_slug, parse: :json)
+        response.parsed
+        response
       end
     end
 
