@@ -151,7 +151,7 @@ module Camdram
           if f.class == Net::OpenTimeout
             raise Camdram::Error::Timeout.new, e
           end
-          f = f.wrapped_exception
+          f = f.respond_to?(:wrapped_exception) ? f.wrapped_exception : nil
         end
         raise Camdram::Error::GenericException.new, e
       rescue => e
