@@ -9,7 +9,10 @@ class UserTests < Minitest::Test
   end
 
   def test_user_shows
-    show = @client.user.get_shows.first
+    shows = @client.user.get_shows
+    assert_kind_of Array, shows
+    shows.each { |show| assert_instance_of Camdram::Show, show }
+    show = shows.first
     assert_equal 6514, show.id
     assert_equal "This show is a dummy used by Camdram for testing purposes only.", show.description
     assert_equal "5dd80dad3502e.jpeg", show.image.filename
@@ -23,7 +26,10 @@ class UserTests < Minitest::Test
   end
 
   def test_user_societies
-    society = @client.user.get_societies.first
+    societies = @client.user.get_societies
+    assert_kind_of Array, societies
+    societies.each { |society| assert_instance_of Camdram::Society, society }
+    society = societies.first
     assert_equal 38, society.id
     assert_equal "Camdram", society.name
     assert_equal "Camdram", society.short_name
@@ -32,7 +38,10 @@ class UserTests < Minitest::Test
   end
 
   def test_user_venues
-    venue = @client.user.get_venues.first
+    venues = @client.user.get_venues
+    assert_kind_of Array, venues
+    venues.each { |venue| assert_instance_of Camdram::Venue, venue }
+    venue = venues.first
     assert_equal 29, venue.id
     assert_equal "ADC Theatre", venue.name
     assert_equal "ADC Theatre", venue.short_name
@@ -47,11 +56,5 @@ class UserTests < Minitest::Test
     assert_same user, user.refresh!
     assert_equal "Charlie Jonas", user.name
     assert_equal({ id: 3807, name: "Charlie Jonas", email: "charlie@charliejonas.co.uk" }, user.info)
-  end
-
-  def test_user_venues
-    venues = @client.user.get_venues
-    assert_kind_of Array, venues
-    venues.each { |venue| assert_instance_of Camdram::Venue, venue }
   end
 end
