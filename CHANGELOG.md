@@ -29,6 +29,8 @@ Camdram API has removed. It contains breaking changes.
 - `image` field on venues.
 - `show_count` and `last_active` fields on search results.
 - `theme_color` support on shows, societies and venues.
+- Shows, societies, venues, people and users can be reloaded from the API in-place
+  using `refresh!`.
 - Library-specific exception classes. All exceptions raised by the library are
   now wrapped, and error handling is documented.
 - `inspect` methods hide sensitive fields such as tokens and secrets.

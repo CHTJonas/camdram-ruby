@@ -161,7 +161,7 @@ client.applications
 ```
 
 Every object has an `info` method which returns its attributes as a hash.
-Additionally shows, societies, venues and people can be reloaded from the API in-place by calling their `refresh!` method:
+Additionally shows, societies, venues, people and users can be reloaded from the API in-place by calling their `refresh!` method:
 
 ```ruby
 society = client.get_society(1)
