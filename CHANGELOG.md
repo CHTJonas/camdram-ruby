@@ -71,6 +71,11 @@ Camdram API has removed. It contains breaking changes.
 - **Breaking:** Read-only mode (`Client#read_only`). All clients now need API
   credentials, using either the client credentials or authorisation code
   strategy.
+- **Breaking:** The `CamdramError`, `RedirectError`, `BadRequest`, `Forbidden`,
+  `NotFound`, `Unauthorized`, `RateLimit` and `NoApiKey` classes in
+  `Camdram::Error`, along with the HTTP status, header and body readers on
+  errors. Rescue `ClientError`, `ServerError`, `Timeout` or `GenericException`
+  instead.
 
 ## [1.2.1] - 2018-12-07
 

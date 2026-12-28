@@ -3,7 +3,6 @@
 module Camdram
   module Error
     class Misconfigured < RuntimeError; end
-    class NoApiKey < RuntimeError; end
     class GenericException < StandardError; end
     class ClientError < GenericException; end
     class ServerError < GenericException; end
