@@ -2,7 +2,7 @@
 
 require 'cgi/escape'
 require 'date'
-require 'camdram'
+require 'camdram/defaults'
 require 'camdram/api'
 require 'camdram/utils'
 require 'camdram/error'

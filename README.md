@@ -49,7 +49,7 @@ By default requests are sent to `https://www.camdram.net` with a user agent of `
 Use this strategy if you are writing a server-side application that accesses the Camdram API itself or on behalf of the developer who created it.
 
 ```ruby
-require 'camdram/client'
+require 'camdram'
 client = Camdram::Client.new do |config|
   config.client_credentials(app_id, app_secret)
   config.user_agent = "MyApp v1.0.0"
@@ -65,7 +65,7 @@ Use this strategy if you are authenticating a user via Camdram login and then ac
 You will need to pass in a hash containing the access token, the refresh token and the [Unix time](https://en.wikipedia.org/wiki/Unix_time) at which the access token expires.
 
 ```ruby
-require 'camdram/client'
+require 'camdram'
 token_hash = {access_token: "mytoken", refresh_token: "myrefreshtoken", expires_at: 1767225600}
 client = Camdram::Client.new do |config|
   config.auth_code(token_hash, app_id, app_secret)
@@ -198,7 +198,7 @@ This allows for a great deal of customisation.
 You can pass a block when choosing an authentication strategy which will in turn be passed the Faraday connection:
 
 ```ruby
-require 'camdram/client'
+require 'camdram'
 client = Camdram::Client.new do |config|
   config.client_credentials(app_id, app_secret) do |faraday|
     faraday.request  :url_encoded           # form-encode POST params (required)
