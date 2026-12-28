@@ -109,11 +109,14 @@ module Camdram
 
     # Returns true if the access token is expiring in the next 30 seconds
     #
-    # @return [Boolean]
+    # @return [Boolean, nil] Nil if there is no access token yet.
     def access_token_expiring_soon?
+      return if @access_token.nil?
+      # Tokens without a known expiry time are assumed not to be expiring.
+      return false if @access_token.expires_at.nil?
       # By default, Camdram access tokens are valid for one hour.
       # We factor in a thirty second safety margin.
-      Time.now.to_i + 30 >= @access_token.expires_at if @access_token
+      Time.now.to_i + 30 >= @access_token.expires_at
     end
 
     # Refreshes the Camdram OAuth access token

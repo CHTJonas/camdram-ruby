@@ -66,6 +66,14 @@ class ClientTests < Minitest::Test
     assert_equal "ÁPÏ Test 1", client.get_show(6514).name
   end
 
+  def test_auth_code_strategy_without_expiry
+    token_hash = { access_token: "mytoken", refresh_token: nil, expires_at: nil }
+    client = Camdram::Client.new do |config|
+      config.auth_code(token_hash, ENV['APP_ID'], ENV['APP_SECRET'])
+    end
+    assert_equal false, client.access_token_expiring_soon?
+  end
+
   def test_multiple_clients_are_independent
     other = new_client { |config| config.user_agent = "Another Client" }
     refute_equal @client.user_agent, other.user_agent

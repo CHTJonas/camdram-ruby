@@ -75,7 +75,8 @@ end
 ```
 
 The gem will use the refresh token to obtain a new access token shortly before it expires, printing a warning when it does so.
-If you don't want to refresh the access token, don't have a refresh token or don't know when the access token expires, you can disable automatic renewal:
+If you don't know when the access token expires then it will not be renewed automatically.
+If you don't want to refresh the access token or don't have a refresh token, you can disable automatic renewal:
 
 ```ruby
 token_hash = {access_token: "mytoken", refresh_token: nil, expires_at: nil}
