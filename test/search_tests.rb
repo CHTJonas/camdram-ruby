@@ -41,4 +41,36 @@ class SearchTests < Minitest::Test
     assert_equal "Charlie Jonas", entity.name
     assert_equal "charlie-jonas", entity.slug
   end
+
+  def test_search_results
+    results = @client.search("ÁPÏ Test 1")
+    result = results.first
+    assert_instance_of Camdram::Search, result
+    assert_equal "show", result.entity_type
+    assert_equal 6514, result.id
+    assert_equal "ÁPÏ Test 1", result.name
+    assert_equal "1997-api-test-1", result.slug
+    assert_equal Date.parse("1997-01-01"), result.start_at
+    assert_kind_of Integer, result.rank
+  end
+
+  def test_search_limit_and_pagination
+    page1 = @client.search("Footlights", 3, 1)
+    page2 = @client.search("Footlights", 3, 2)
+    assert_equal 3, page1.length
+    assert_equal 3, page2.length
+    assert_empty page1.map(&:id) & page2.map(&:id)
+    assert_equal page1.map(&:id) + page2.map(&:id), @client.search("Footlights", 6).map(&:id)
+  end
+
+  def test_search_escapes_query
+    results = @client.search("Rosencrantz & Guildenstern")
+    refute_empty results
+    results.each { |result| assert_match(/Rosencrantz and Guildenstern/i, result.name) }
+    assert_includes results.map(&:slug), "2017-rosencrantz-and-guildenstern-are-dead"
+  end
+
+  def test_search_no_results
+    assert_equal [], @client.search("zzqqxx-no-such-thing-on-camdram")
+  end
 end

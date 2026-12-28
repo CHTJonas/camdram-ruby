@@ -59,4 +59,29 @@ class VenueTests < Minitest::Test
     assert_equal 42, event.venue.id
     assert_equal "Silver Street, Cambridge", event.venue.refresh!.address
   end
+
+  def test_venue_location
+    venue = @client.get_venue(29)
+    assert_in_delta 52.2085, venue.latitude, 0.001
+    assert_in_delta 0.1199, venue.longitude, 0.001
+    assert_equal "/venues/adc-theatre.json", venue.url_slug
+    info = venue.info
+    assert_equal 29, info[:id]
+    assert_equal venue.latitude, info[:latitude]
+    assert_equal venue.longitude, info[:longitude]
+  end
+
+  def test_venue_shows_from_date_only
+    venue = @client.get_venue('fitzpatrick-hall')
+    shows = venue.shows("2017-02-15")
+    refute_empty shows
+    assert_equal 5827, shows.first.id
+    shows.each { |show| assert_instance_of Camdram::Show, show }
+  end
+
+  def test_venue_diary_without_dates
+    diary = @client.get_venue('adc-theatre').diary
+    assert_instance_of Camdram::Diary, diary
+    diary.events.each { |event| assert_instance_of Camdram::Event, event }
+  end
 end

@@ -14,8 +14,15 @@ Minitest::Retry.use!(
 
 class Minitest::Test
   def setup
-    @client = ::Camdram::Client.new do |config|
+    @client = new_client
+  end
+
+  # Returns a new client using the client credentials strategy. The config object
+  # is yielded to any block given after the credentials are set.
+  def new_client
+    ::Camdram::Client.new do |config|
       config.client_credentials(ENV['APP_ID'], ENV['APP_SECRET'])
+      yield(config) if block_given?
     end
   end
 end

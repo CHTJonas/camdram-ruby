@@ -31,14 +31,27 @@ class UserTests < Minitest::Test
     assert_equal "1002481303", society.twitter_id
   end
 
-  # This test requires being added as an ADC venue administrator on Camdram
-  # def test_user_venues
-  #   venue = @client.user.get_venues.first
-  #   assert_equal 29, venue.id
-  #   assert_equal "ADC Theatre", venue.name
-  #   assert_equal "ADC Theatre", venue.short_name
-  #   assert_equal "adc-theatre", venue.slug
-  #   assert_equal "33348320992", venue.facebook_id
-  #   assert_equal "36725639", venue.twitter_id
-  # end
+  def test_user_venues
+    venue = @client.user.get_venues.first
+    assert_equal 29, venue.id
+    assert_equal "ADC Theatre", venue.name
+    assert_equal "ADC Theatre", venue.short_name
+    assert_equal "adc-theatre", venue.slug
+    assert_equal "33348320992", venue.facebook_id
+    assert_equal "36725639", venue.twitter_id
+  end
+
+  def test_user_refresh
+    user = @client.user
+    user.name = "Someone Else"
+    assert_same user, user.refresh!
+    assert_equal "Charlie Jonas", user.name
+    assert_equal({ id: 3807, name: "Charlie Jonas", email: "charlie@charliejonas.co.uk" }, user.info)
+  end
+
+  def test_user_venues
+    venues = @client.user.get_venues
+    assert_kind_of Array, venues
+    venues.each { |venue| assert_instance_of Camdram::Venue, venue }
+  end
 end

@@ -62,7 +62,7 @@ module Camdram
     #
     # @return [Hash] A hash representing the current access token.
     def access_token
-      http.access_token.to_hash
+      http.access_token&.to_hash
     end
 
     # Attempts to refreshes the current Camdram OAuth2 access token

@@ -53,4 +53,27 @@ class SocietyTests < Minitest::Test
     assert_equal DateTime.parse("2017-09-06T18:30:00+00:00"), event.start_at
     assert_nil event.repeat_until
   end
+
+  def test_society_shows_from_date_only
+    society = @client.get_society('cambridge-american-stage-tour')
+    shows = society.shows("2017-09-01")
+    refute_empty shows
+    assert_equal 5823, shows.first.id
+  end
+
+  def test_society_upcoming_shows
+    shows = @client.get_society(1).shows
+    assert_kind_of Array, shows
+    shows.each { |show| assert_instance_of Camdram::Show, show }
+  end
+
+  def test_society_info
+    society = @client.get_society("camdram")
+    info = society.info
+    assert_equal 38, info[:id]
+    assert_equal "Camdram", info[:name]
+    assert_equal "camdram", info[:slug]
+    assert_equal "1002481303", info[:twitter_id]
+    assert_equal "/societies/camdram.json", society.url_slug
+  end
 end

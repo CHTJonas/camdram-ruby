@@ -40,4 +40,26 @@ class PersonTests < Minitest::Test
     assert_equal "charlie-jonas", role.person.slug
     assert_equal person.name, role.person.refresh!.name
   end
+
+  def test_person_refresh_and_info
+    person = @client.get_person(13865)
+    person.name = "Someone Else"
+    assert_same person, person.refresh!
+    assert_equal "Charlie Jonas", person.name
+    assert_equal "/people/charlie-jonas.json", person.url_slug
+    info = person.info
+    assert_equal 13865, info[:id]
+    assert_equal "charlie-jonas", info[:slug]
+    assert_match(/Camdram Web Team/, info[:description])
+  end
+
+  def test_person_roles_are_complete
+    roles = @client.get_person("charlie-jonas").roles
+    assert_operator roles.length, :>, 1
+    roles.each do |role|
+      assert_instance_of Camdram::Role, role
+      assert_equal "charlie-jonas", role.person_slug
+      assert_instance_of Camdram::Show, role.show
+    end
+  end
 end
