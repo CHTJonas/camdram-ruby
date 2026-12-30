@@ -264,6 +264,14 @@ Some tests check details of your own Camdram account (e.g. `test/user_tests.rb`)
 Because the tests rely on a remote service, any test that raises one of the gem's exceptions (e.g. due to a timeout or an HTTP error) is automatically retried up to 5 times using [minitest-retry](https://github.com/y-yagi/minitest-retry).
 If you want to see the parsed API responses while debugging, set `DEBUG=1` as well.
 
+### Linting
+
+Code style is checked by [RuboCop](https://rubocop.org), which also runs in CI:
+
+```shell
+bundle exec rubocop
+```
+
 ## Contributing
 
 Bug reports, enhancements and pull requests are welcome on [GitHub](https://github.com/CHTJonas/camdram-ruby)!

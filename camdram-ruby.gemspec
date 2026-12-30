@@ -25,6 +25,7 @@ Gem::Specification.new do |s|
   s.add_development_dependency 'rake', '~> 13.0'
   s.add_development_dependency 'minitest', '~> 6.0'
   s.add_development_dependency 'minitest-retry', '~> 0.3.1'
+  s.add_development_dependency 'rubocop', '~> 1.93.0'
 
   s.metadata = {
     'homepage_uri'      => 'https://github.com/CHTJonas/camdram-ruby',

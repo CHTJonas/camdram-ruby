@@ -1,0 +1,14 @@
+inherit_from: .rubocop_todo.yml
+
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.3
+
+# Development dependencies are deliberately kept in the gemspec
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+
+# Methods such as Client#get_societies are part of the public API
+Naming/AccessorMethodName:
+  Enabled: false
