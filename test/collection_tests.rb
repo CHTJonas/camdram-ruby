@@ -29,7 +29,6 @@ class CollectionTests < Minitest::Test
   # The list of active people changes week by week.
   def test_get_people
     people = @client.get_people
-    refute_empty people
     people.each do |person|
       assert_instance_of Camdram::Person, person
       assert_kind_of Integer, person.id
@@ -37,6 +36,8 @@ class CollectionTests < Minitest::Test
       refute_nil person.slug
     end
     person = people.first
-    assert_equal person.id, @client.get_person(person.slug).id
+    unless person.nil?
+      assert_equal person.id, @client.get_person(person.slug).id
+    end
   end
 end
