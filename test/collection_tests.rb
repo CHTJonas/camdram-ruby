@@ -36,8 +36,8 @@ class CollectionTests < Minitest::Test
       refute_nil person.slug
     end
     person = people.first
-    unless person.nil?
-      assert_equal person.id, @client.get_person(person.slug).id
-    end
+    return if person.nil?
+
+    assert_equal person.id, @client.get_person(person.slug).id
   end
 end
